@@ -1,0 +1,9 @@
+Dropped connection check, 2026-12-30. Real app code, local test mail server (not Gmail).
+The mail server accepts the message, then closes the connection before replying. The same request is then sent again.
+
+--- output ---
+first submission, connection dropped after acceptance: HTTP 502
+unchanged retry: HTTP 201
+emails accepted by mail server: 2
+same Message-ID on both: true
+stored records: 1

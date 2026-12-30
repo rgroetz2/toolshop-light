@@ -1,0 +1,7 @@
+Cleanup check, 2026-12-30. server/index.js with a temporary database seeded before the start.
+expired = submitted 49 h ago; expires-soon = reaches 48 h about 20 s after seeding; fresh = submitted now.
+
+--- output ---
+before start: expired, expires-soon, fresh
+3 s after start: expires-soon, fresh
+65 s after start: fresh

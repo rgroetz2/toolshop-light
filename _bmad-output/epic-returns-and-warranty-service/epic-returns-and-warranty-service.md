@@ -8,7 +8,7 @@ invariants: ["INV-1", "INV-2"]
 sources: []
 companions: []
 after: []
-refined: false
+refined: true
 risk: medium
 ---
 
@@ -46,17 +46,20 @@ Shoppers can submit a returns or warranty request without an account and know to
 - **REQ-09 — No attachments:** The request form shall not support file attachments.
 - **REQ-10 — No receipt email:** The system shall not send the shopper a receipt email for a submitted request.
 - **REQ-11 (OKR-1) — Response-time measurement:** WHEN the service team reviews requests, the team shall be able to calculate the share receiving a first human response within two business days from request-received and first-response timestamps.
+- **REQ-12 — Request storage:** WHEN a valid request is submitted, the application shall store its details with the submission timestamp.
+- **REQ-13 — Automatic deletion:** WHEN 48 hours have elapsed after submission, the application shall delete the stored request details.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | Shoppers submit a returns or warranty request and the service team replies | REQ-01–REQ-11 | INV-1, INV-2 | OKR-1 |
+| **S1** | Shoppers submit a returns or warranty request and the service team replies | REQ-01–REQ-13 | INV-1, INV-2 | OKR-1 |
 
 ## Done when
 
 - A guest can submit the required details, with or without an order number, from both entry points.
 - A delivered request reaches the configured service inbox; delivery failures show an error, preserve the form values, and never appear successful.
+- The application stores each submitted request with its submission timestamp and deletes its details after 48 hours.
 - The form has no attachment control, and the shopper receives no receipt email.
 - The success confirmation states the two-business-day response expectation, and the service team can calculate the compliance measure from inbox timestamps.
 
@@ -67,6 +70,7 @@ Shoppers can submit a returns or warranty request without an account and know to
 
 ## Notes
 
-- Open question: Which service inbox and email provider should receive requests? Do not send real customer data until chosen.
-- Open question: What retention and deletion policy applies to submitted contact and order details?
-- Open question: What target share and baseline define success for the two-business-day response measure?
+- Decision: 2026-12-30 — Gmail is the delivery provider; the recipient address is supplied through local configuration and is not committed.
+- Decision: 2026-12-30 — Store request data in the app and automatically delete it 48 hours after submission.
+- Decision: 2026-12-30 — The service team sends first replies manually; the response-compliance target and baseline remain open for the local demo.
+- Parked: For this local demo, measure response-time compliance but defer the numeric target share and baseline.

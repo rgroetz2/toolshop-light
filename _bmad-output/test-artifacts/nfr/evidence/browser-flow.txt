@@ -1,0 +1,41 @@
+Browser check, 2026-12-30. Chrome, real app code, temporary database, local test mail server (not Gmail).
+The script stops with an error at the first failed check; it finished with exit code 0. Checks:
+- mail server rejects the message: error shown, no "zwei Werktagen" confirmation, name and message kept
+- mail server accepts the retry: confirmation shown
+The 502 console entry is the expected failure response.
+
+--- output ---
+Service request delivery failed: Can't send mail - all recipients were rejected: 550 no
+mails 1 [ 'RCPT TO:<service@example.com>' ] 
+From: shop@example.com
+To: service@example.com
+Reply-To: =?UTF-8?Q?J=C3=B6rg_Gast?= <gast@example.com>
+Subject: =?UTF-8?Q?Neue_R=C3=BCckgabe-_oder_Garantieanfrage?=
+Message-ID: <578641b5-1d35-4325-879b-e0a003ee5999@toolshop-light.local>
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 17:50:03 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Name: J=C3=B6rg Gast
+E-Mail: gast@example.com
+Bestellnummer: nicht =
+angegeben
+Eingegangen: 2026-12-30T17:50:03.699Z
+
+S=C3=A4ge defekt.
+Bitte Hilfe.
+rows [
+  {
+    id: '578641b5-1d35-4325-879b-e0a003ee5999',
+    name: 'Jörg Gast',
+    email: 'gast@example.com',
+    order_number: '',
+    message: 'Säge defekt.\nBitte Hilfe.',
+    submitted_at: '2026-12-30T17:50:03.699Z',
+    delivered_at: '2026-12-30T17:50:03.925Z'
+  }
+]
+console: [
+  'Failed to load resource: the server responded with a status of 502 (Bad Gateway)'
+]

@@ -3,12 +3,12 @@ id: 1
 type: story
 title: "Shoppers submit a returns or warranty request"
 parent: epic-returns-and-warranty-service
-covers: [REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-10, REQ-11]
+covers: [REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13]
 okrs: [OKR-1]
 invariants: [INV-1, INV-2]
 context: []
 after: []
-refined: false
+refined: true
 hitl: true
 risk: medium
 ---
@@ -17,7 +17,7 @@ risk: medium
 
 ## Description
 
-A guest shopper can submit a returns or warranty request from the shared footer or order-confirmation page. The service team receives it by email, and a team member manually sends the first response within two business days.
+A guest shopper can submit a returns or warranty request from the shared footer or order-confirmation page. The app stores request details for 48 hours and emails them to the configured Gmail destination; a service-team member sends the first response manually within two business days.
 
 ## Requirements
 
@@ -32,6 +32,8 @@ A guest shopper can submit a returns or warranty request from the shared footer 
 - **REQ-09 — No attachments:** The request form shall provide no attachment input.
 - **REQ-10 — No receipt email:** WHEN a request is delivered, the shopper's email inbox shall receive no separate receipt email.
 - **REQ-11 (OKR-1) — Response-time measurement:** WHEN the service team reviews the inbox, the team shall calculate the share answered within two business days from the receipt and first-reply timestamps.
+- **REQ-12 — Request storage:** WHEN a valid request is submitted, the application shall store its details with the submission timestamp.
+- **REQ-13 — Automatic deletion:** WHEN 48 hours have elapsed after submission, the application shall delete the stored request details.
 
 ## Invariants & Boundaries
 
@@ -51,8 +53,10 @@ A guest shopper can submit a returns or warranty request from the shared footer 
 | REQ-07, REQ-08, INV-2 | Simulate delivery failure after entering valid details | Error appears, no success is shown, and entered values remain available for retry | Failure-path UI check |
 | REQ-09 | Open the request form | No attachment control is available | Live UI check |
 | REQ-11, OKR-1 | Review request receipt and first-reply timestamps | The service team can calculate the share answered within two business days | Manual inbox review |
+| REQ-12 | Submit a valid request | The app stores the request details with its submission timestamp | API/database check |
+| REQ-13 | Advance time to 48 hours after submission | The app has deleted the request details | Expiration test with controlled clock |
 
-Verify: From each entry point, submit a guest request to a configured test inbox, check the success state, then simulate delivery failure and confirm the error and retained form values.
+Verify: From each entry point, submit a guest request to a configured test inbox, check the stored record and success state, then simulate delivery failure and confirm the error and retained form values. Advance the test clock past 48 hours and verify request data is deleted.
 
 ## References
 
@@ -60,5 +64,6 @@ Verify: From each entry point, submit a guest request to a configured test inbox
 
 ## Notes
 
-- Unknown: Which service inbox/provider will receive requests, and what retention/deletion policy applies to submitted data?
+- Decision: 2026-12-30 — Gmail is the delivery provider; the recipient address is supplied through local configuration and is not committed.
+- Decision: 2026-12-30 — Store request data in the app and automatically delete it 48 hours after submission.
 - Decision: 2026-12-30 — For this local demo, reuse existing storefront visual patterns without a separate UX artifact.

@@ -1,0 +1,109 @@
+
+> toolshop-light@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: service requests
+    # Subtest: stores a guest request with its timestamp and sends one email
+    ok 1 - stores a guest request with its timestamp and sends one email
+      ---
+      duration_ms: 190.198145
+      ...
+    # Subtest: accepts a request without an order number
+    ok 2 - accepts a request without an order number
+      ---
+      duration_ms: 14.941355
+      ...
+    # Subtest: rejects missing or invalid details without storing or sending them
+    ok 3 - rejects missing or invalid details without storing or sending them
+      ---
+      duration_ms: 37.720749
+      ...
+    # Subtest: accepts the longest message even when it needs the most bytes
+    ok 4 - accepts the longest message even when it needs the most bytes
+      ---
+      duration_ms: 7.261154
+      ...
+# Service request delivery failed: rejected
+    # Subtest: reports a failed delivery and delivers the retry without a second record
+    ok 5 - reports a failed delivery and delivers the retry without a second record
+      ---
+      duration_ms: 10.140064
+      ...
+    # Subtest: sends one email when a delivered request is repeated or submitted twice at once
+    ok 6 - sends one email when a delivered request is repeated or submitted twice at once
+      ---
+      duration_ms: 58.035054
+      ...
+    # Subtest: does not confirm changed details under an already used id
+    ok 7 - does not confirm changed details under an already used id
+      ---
+      duration_ms: 8.091853
+      ...
+    # Subtest: deletes request details once 48 hours have elapsed
+    ok 8 - deletes request details once 48 hours have elapsed
+      ---
+      duration_ms: 6.45652
+      ...
+    # Subtest: addresses the email only to the service inbox, with replies to the shopper
+    ok 9 - addresses the email only to the service inbox, with replies to the shopper
+      ---
+      duration_ms: 2.74451
+      ...
+    # Subtest: fails delivery when the mail settings are missing
+    ok 10 - fails delivery when the mail settings are missing
+      ---
+      duration_ms: 2.916023
+      ...
+    1..10
+ok 1 - service requests
+  ---
+  duration_ms: 341.384615
+  type: 'suite'
+  ...
+# Subtest: shop API
+    # Subtest: lists seeded products and returns a product detail
+    ok 1 - lists seeded products and returns a product detail
+      ---
+      duration_ms: 178.674837
+      ...
+    # Subtest: registers a user, hashes the password, and rejects duplicate email
+    ok 2 - registers a user, hashes the password, and rejects duplicate email
+      ---
+      duration_ms: 898.595456
+      ...
+    # Subtest: validates registration and credentials
+    ok 3 - validates registration and credentials
+      ---
+      duration_ms: 13.019253
+      ...
+    # Subtest: uses database prices, creates a guest order, reduces stock, and empties the cart
+    ok 4 - uses database prices, creates a guest order, reduces stock, and empties the cart
+      ---
+      duration_ms: 16.124513
+      ...
+    # Subtest: rejects overselling and malformed checkout details
+    ok 5 - rejects overselling and malformed checkout details
+      ---
+      duration_ms: 13.19272
+      ...
+    # Subtest: logs a user in and out
+    ok 6 - logs a user in and out
+      ---
+      duration_ms: 854.186692
+      ...
+    1..6
+ok 2 - shop API
+  ---
+  duration_ms: 1976.123042
+  type: 'suite'
+  ...
+1..2
+# tests 16
+# suites 2
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2808.770295
