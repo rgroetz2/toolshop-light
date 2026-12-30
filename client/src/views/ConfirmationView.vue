@@ -16,5 +16,6 @@ const order = window.history.state?.order;
     </template>
     <p class="form-hint">Dies ist eine Demo. Es wurde keine Zahlung ausgelöst.</p>
     <RouterLink class="button button-dark" to="/">Weiter einkaufen</RouterLink>
+    <p>Problem mit deiner Bestellung? <RouterLink to="/service">Rückgabe oder Garantie anfragen</RouterLink></p>
   </section>
 </template>

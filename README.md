@@ -29,4 +29,14 @@ The production server serves the built frontend and API on port 3000:
 npm start
 ```
 
+### Returns and warranty requests
+
+The form at `/service` emails each request through Gmail. Copy `.env.example` to `.env` and set `GMAIL_USER`, `GMAIL_APP_PASSWORD` (a Google app password) and `SERVICE_EMAIL` (the recipient), then restart the server. Without these values the form reports a delivery error. The app deletes stored requests 48 hours after submission, or at the next start if it was not running; the copy in the Gmail inbox is not deleted.
+
 Set `SESSION_SECRET` to a unique random value before using the app beyond local development. This demo stores passwords as hashes and never collects payment-card details. Checkout records an order without charging the customer. Email confirmation, password reset, and account order history are not included.
+
+
+# LLog
+- 20261230 BMAD + TEA installed
+    - Hardcoded Version with /bmad-agent-dev
+    - Contact feature with /pmad-agent-pm

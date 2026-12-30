@@ -66,6 +66,7 @@ async function logout() {
       <p>Werkmarkt <span>·</span> Der einfache Shop für gutes Werkzeug</p>
       <small>
         Demo-Shop: Bestellungen werden gespeichert, aber nicht bezahlt.
+        <RouterLink class="footer-link" to="/service">Rückgabe &amp; Garantie</RouterLink>
         <button class="version-link" type="button" @click="openVersion">Version</button>
       </small>
     </footer>

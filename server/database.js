@@ -97,6 +97,16 @@ export function createDatabase(filename = ':memory:') {
       price_cents INTEGER NOT NULL,
       quantity INTEGER NOT NULL CHECK (quantity > 0)
     );
+
+    CREATE TABLE IF NOT EXISTS service_requests (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      order_number TEXT NOT NULL,
+      message TEXT NOT NULL,
+      submitted_at TEXT NOT NULL,
+      delivered_at TEXT
+    );
   `);
 
   const productCount = db.prepare('SELECT COUNT(*) AS count FROM products').get().count;

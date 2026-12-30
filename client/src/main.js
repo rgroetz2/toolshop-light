@@ -7,6 +7,7 @@ import CartView from './views/CartView.vue';
 import CheckoutView from './views/CheckoutView.vue';
 import AccountView from './views/AccountView.vue';
 import ConfirmationView from './views/ConfirmationView.vue';
+import ServiceView from './views/ServiceView.vue';
 import './style.css';
 
 const router = createRouter({
@@ -18,6 +19,7 @@ const router = createRouter({
     { path: '/checkout', name: 'checkout', component: CheckoutView },
     { path: '/account/:mode', name: 'account', component: AccountView },
     { path: '/order-confirmation', name: 'confirmation', component: ConfirmationView },
+    { path: '/service', name: 'service', component: ServiceView },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior: () => ({ top: 0 }),

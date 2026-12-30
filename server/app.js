@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import express from 'express';
 import session from 'express-session';
+import { createServiceMailer } from './mailer.js';
+import { createServiceRequests } from './service-requests.js';
 
 const clientDist = fileURLToPath(new URL('../dist/client/', import.meta.url));
 
@@ -23,6 +25,10 @@ function cleanText(value, maxLength) {
 
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function validRequestId(value) {
+  return typeof value === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);
 }
 
 function regenerateSession(req) {
@@ -64,6 +70,11 @@ export function createApp(db, options = {}) {
   const app = express();
   const api = express.Router();
   const sessionSecret = options.sessionSecret ?? process.env.SESSION_SECRET ?? 'local-development-secret-change-me';
+  const serviceRequests = createServiceRequests({
+    db,
+    sendEmail: options.sendServiceEmail ?? createServiceMailer(),
+    now: options.now,
+  });
   const staticDir = options.clientDist ?? clientDist;
 
   app.disable('x-powered-by');
@@ -279,6 +290,36 @@ export function createApp(db, options = {}) {
       const order = createOrder();
       req.session.cart = {};
       res.status(201).json({ order });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  api.post('/service-requests', async (req, res, next) => {
+    try {
+      const id = req.body?.requestId;
+      const name = cleanText(req.body?.name, 100);
+      const email = cleanText(req.body?.email, 254).toLowerCase();
+      const orderNumber = cleanText(req.body?.orderNumber, 50);
+      const message = cleanText(req.body?.message, Infinity);
+      if (!validRequestId(id)) throw new HttpError(400, 'Die Anfrage ist ungültig. Bitte lade die Seite neu.');
+      if (name.length < 2 || !validEmail(email) || !message) {
+        throw new HttpError(400, 'Bitte Name, gültige E-Mail-Adresse und Nachricht ausfüllen.');
+      }
+      if (message.length > 4000) {
+        throw new HttpError(400, 'Die Nachricht darf höchstens 4000 Zeichen lang sein.');
+      }
+
+      if (!serviceRequests.store({ id, name, email, orderNumber, message })) {
+        throw new HttpError(409, 'Diese Anfrage wurde bereits mit anderen Angaben gesendet.');
+      }
+      try {
+        await serviceRequests.deliver(id);
+      } catch (error) {
+        console.error('Service request delivery failed:', error.message);
+        throw new HttpError(502, 'Deine Anfrage konnte nicht zugestellt werden. Bitte versuche es erneut.');
+      }
+      res.status(201).json({ delivered: true });
     } catch (error) {
       next(error);
     }

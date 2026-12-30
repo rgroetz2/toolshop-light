@@ -452,6 +452,7 @@ p {
   padding: 0 5px;
 }
 
+.footer-link,
 .version-link {
   margin-left: 10px;
   padding: 0;
@@ -464,6 +465,7 @@ p {
   cursor: pointer;
 }
 
+.footer-link:hover,
 .version-link:hover {
   color: var(--green);
 }
@@ -741,7 +743,8 @@ p {
   padding: 25px;
 }
 
-.form-card form {
+.form-card form,
+.service-form {
   display: grid;
   gap: 9px;
 }
