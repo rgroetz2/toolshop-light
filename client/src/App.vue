@@ -6,6 +6,7 @@ import { refreshHeader, shopState } from './state.js';
 
 const router = useRouter();
 const headerError = ref('');
+const versionDialog = ref(null);
 
 onMounted(async () => {
   try {
@@ -14,6 +15,14 @@ onMounted(async () => {
     headerError.value = error.message;
   }
 });
+
+function openVersion() {
+  versionDialog.value?.showModal();
+}
+
+function closeVersion() {
+  versionDialog.value?.close();
+}
 
 async function logout() {
   headerError.value = '';
@@ -55,7 +64,22 @@ async function logout() {
     </main>
     <footer class="site-footer">
       <p>Werkmarkt <span>·</span> Der einfache Shop für gutes Werkzeug</p>
-      <small>Demo-Shop: Bestellungen werden gespeichert, aber nicht bezahlt.</small>
+      <small>
+        Demo-Shop: Bestellungen werden gespeichert, aber nicht bezahlt.
+        <button class="version-link" type="button" @click="openVersion">Version</button>
+      </small>
     </footer>
+    <dialog
+      ref="versionDialog"
+      class="version-dialog"
+      aria-labelledby="version-dialog-title"
+      @keydown.esc.prevent="closeVersion"
+    >
+      <h2 id="version-dialog-title">Version</h2>
+      <p>1.0.0</p>
+      <form method="dialog">
+        <button class="button button-dark" type="submit">Schließen</button>
+      </form>
+    </dialog>
   </div>
 </template>
